@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: transformers
-  version: "5.24.1"
+  version: "5.26.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 71fae247d9ad61f553fb84de2089f427f5ff2c080686f9deb51e660487e8c270
+  sha256: 0465a77e99685ac4770c6d5d1eb259556378f3a48ad9a59726e4dd148d65d666
 
 build:
   number: 0
