@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: transformers
-  version: "5.24.1"
+  version: "5.25.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 71fae247d9ad61f553fb84de2089f427f5ff2c080686f9deb51e660487e8c270
+  sha256: 9120226c6bf170d69abc3029036799bb5d48e552f7127646a529a5c9309812e2
 
 build:
   number: 0
@@ -27,7 +27,7 @@ requirements:
     - python ${{ python_min }}.*
   run:
     - python >=${{ python_min }}
-    - huggingface_hub >=1.31.0,<3.0
+    - huggingface_hub >=2.4.0,<3.0
     - numpy >=1.17
     - packaging >=20.0
     - pyyaml >=5.1
@@ -36,6 +36,10 @@ requirements:
     - typer
     - safetensors >=0.8.0
     - tqdm >=4.60
+  # kernels <0.20,>=0.19.1 became a base dependency in 5.25.0 but is not yet
+  # packaged on conda-forge (conda-forge/staged-recipes#33788). Revisit once
+  # that feedstock merges; until then pip check fails on the missing dep.
+  # - kernels >=0.19.1,<0.20
 tests:
   - python:
       imports:
