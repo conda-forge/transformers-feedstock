@@ -41,11 +41,7 @@ requirements:
   # that feedstock merges; until then pip check fails on the missing dep.
   # - kernels >=0.19.1,<0.20
 tests:
-  # pip check disabled: transformers >=5.25.0 needs `kernels`, which will
-  # arrive on conda-forge after https://github.com/conda-forge/staged-recipes/pull/33788
-  # (also uncomment the kernels run requirement in that same PR).
   - python:
-      pip_check: false
       imports:
         - transformers
         - transformers.cli
